@@ -107,3 +107,56 @@ export async function getEvents(): Promise<EventItem[]> {
     forms: (e.forms || []).map((f: any) => ({ label: f.btnLabel, url: f.btnUrl, title: f.formTitle })),
   }))
 }
+
+export type NominationPage = {
+  heading: string
+  intro?: string
+  criteria: string[]
+  formFields: string[]
+  contacts: { name: string; email: string }[]
+  mailingAddress?: string
+  pdfUrl?: string | null
+}
+
+export const DEFAULT_NOMINATION: NominationPage = {
+  heading: 'Candidate Nomination Information',
+  intro:
+    'Know an Asbury Park High School graduate who deserves to be recognized? Gather the information below and send it to one of our committee members. You can also print this page and fill it in by hand.',
+  criteria: [
+    'A candidate for admission into the Hall of Fame must have distinguished himself or herself in their chosen field or endeavor.',
+    'A candidate must be a role model for current high school students.',
+    "The selection committee will give particular emphasis to a candidate's public service and to the contributions the candidate has made to society.",
+  ],
+  formFields: [
+    'Your name',
+    'Your address',
+    'Your telephone (home and cell)',
+    'Your email address',
+    'Name of candidate',
+    "Candidate's current address",
+    "Candidate's telephone (home and cell)",
+    "Candidate's email address",
+    'Year your candidate graduated Asbury Park High School',
+  ],
+  contacts: [
+    { name: 'Paul Chaiet', email: 'pfc401@verizon.net' },
+    { name: 'Tyshawn Jenkins', email: 'usafjenkins7@gmail.com' },
+  ],
+}
+
+export async function getNominationPage(): Promise<NominationPage> {
+  try {
+    const doc = await query<Partial<NominationPage> | null>(
+      `*[_type=="nominationPage"][0]{heading, intro, criteria, formFields, contacts[]{name, email}, mailingAddress, "pdfUrl": formPdf.asset->url}`,
+    )
+    if (doc) {
+      return {
+        ...DEFAULT_NOMINATION,
+        ...Object.fromEntries(Object.entries(doc).filter(([, v]) => v !== null && v !== undefined && !(Array.isArray(v) && !v.length))),
+      } as NominationPage
+    }
+  } catch (e) {
+    console.error('Sanity unavailable, using default nomination page', e)
+  }
+  return DEFAULT_NOMINATION
+}

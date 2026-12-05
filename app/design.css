@@ -834,3 +834,28 @@
 .event-links { margin-top:1rem; display:flex; flex-direction:column; gap:0.4rem; }
 .event-links a { color:var(--gold); font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none; }
 .event-links a:hover { color:var(--gold-light); }
+
+/* Nomination page */
+.nom-intro { max-width:760px; font-size:1.02rem; line-height:1.8; color:var(--text-muted); margin-bottom:1.5rem; }
+.nom-actions { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2rem; }
+.btn-outline-dark { display:inline-block; padding:0.85rem 1.6rem; border:1px solid var(--navy); color:var(--navy); text-decoration:none; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; }
+.nom-form { background:white; border:1px solid rgba(10,10,10,0.1); padding:2.5rem; max-width:820px; }
+.nom-form-title { font-family:var(--serif); font-size:1.25rem; text-align:center; color:var(--navy); line-height:1.4; margin-bottom:2rem; }
+.nom-form-title span { display:block; font-family:var(--sans); font-size:0.8rem; letter-spacing:0.18em; text-transform:uppercase; color:#2f7fae; margin-top:0.35rem; }
+.nom-fields { display:flex; flex-direction:column; gap:1.1rem; margin-bottom:2.25rem; }
+.nom-field { display:flex; align-items:flex-end; gap:0.75rem; }
+.nom-field-label { font-size:0.85rem; white-space:nowrap; color:var(--text-body); }
+.nom-field-line { flex:1; border-bottom:1px solid rgba(10,10,10,0.4); min-width:120px; height:1.2rem; }
+.nom-sub { font-family:var(--sans); font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-muted); margin:1.5rem 0 0.75rem; }
+.nom-criteria { list-style:decimal; padding-left:1.25rem; line-height:1.7; font-size:0.95rem; }
+.nom-criteria li { margin-bottom:0.4rem; }
+.nom-contacts { list-style:none; line-height:1.9; font-size:0.95rem; }
+.nom-contacts a { color:#2f7fae; }
+.nom-mail { margin-top:0.5rem; font-size:0.95rem; }
+@media (max-width: 640px) { .nom-form { padding:1.5rem; } .nom-field { flex-direction:column; align-items:stretch; gap:0.2rem; } .nom-field-label { white-space:normal; } }
+@media print {
+  .site-nav, .nav-mobile, .site-footer, .no-print { display:none !important; }
+  body { background:white; }
+  .inner-legacy { padding:0; }
+  .nom-form { border:none; padding:0; max-width:none; }
+}
