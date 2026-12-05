@@ -1,6 +1,8 @@
 const PageTitle = ({ title }: { title: string }) => (
-  <div className="border-b-2 border-black py-4 px-4 sm:px-8 bg-white">
-    <h3 className="font-black text-site-darkBlue text-2xl sm:w-1/4">{title}</h3>
+  <div style={{ padding: '1.5rem 1rem 1rem' }}>
+    <span className="section-label">APHS Hall of Fame</span>
+    <h1 className="section-title">{title}</h1>
+    <div className="divider" />
   </div>
 )
 

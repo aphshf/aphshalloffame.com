@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 import navigation from 'db/navigation.json'
 import { SITE_URL } from 'utils/constants'
-import members from 'db/members.json'
+import { getInductees } from 'lib/sanity'
 import ceremonies from 'db/ceremonies.json'
 
 export async function generateCeremonyLinks() {
@@ -14,6 +14,7 @@ export async function generateCeremonyLinks() {
 }
 
 export async function generateInducteeLinks() {
+  const members = await getInductees()
   return members.map((m) => ({
     url: `${SITE_URL}/inductee/${m.slug}`,
     lastModified: new Date(),

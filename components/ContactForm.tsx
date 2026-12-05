@@ -51,7 +51,7 @@ const ContactForm = () => {
         />
         <button
           type="submit"
-          className="bg-green-500 hover:bg-green-400 px-8 py-3 rounded text-white text-lg font-bold shadow-lg"
+          className="bg-black hover:bg-neutral-700 px-8 py-3 rounded text-white text-lg font-bold shadow-lg"
         >
           Submit
         </button>

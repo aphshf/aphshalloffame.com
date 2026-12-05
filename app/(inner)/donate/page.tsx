@@ -28,7 +28,7 @@ const Donate = () => (
           />
           <a
             href={donate?.btnUrl}
-            className="mt-3 mb-8 block text-center text-xl text-white bg-green-700 hover:bg-green-600 px-4 py-2 rounded"
+            className="mt-3 mb-8 block text-center text-xl text-white bg-black hover:bg-neutral-700 px-4 py-2 rounded"
             download
             style={{
               maxWidth: 225,
